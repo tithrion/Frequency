@@ -1,13 +1,8 @@
-<table>
-  <tr>
-    <td width="112" valign="middle">
-      <img src="pictures/frequency.jpg" alt="Frequency logo" width="96">
-    </td>
-    <td valign="middle">
-      <h1>Frequency</h1>
-    </td>
-  </tr>
-</table>
+<img src="pictures/frequency.jpg" alt="Frequency logo" width="96" align="left">
+
+# Frequency
+
+<br clear="left"/>
 
 **Frequency** is a fast, accurate, cross-platform musical instrument tuner written in Rust. It listens through your system's audio input, detects the fundamental pitch in real time, and shows how far you are from the selected target in cents — with low latency and a smooth, GPU-accelerated interface.
 
