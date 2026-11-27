@@ -11,6 +11,7 @@
 - **Real-time feedback** — YIN/MPM pitch detection, adjustable A4 reference, inertia smoothing and a colour-coded cent meter.
 - **Flexible audio input** — choose host and device at runtime; on Linux, JACK is used automatically when its server is running, otherwise ALSA/PipeWire.
 - **Cross-platform** — Linux, macOS and Windows on x86_64 and aarch64.
+- **LV2 plugin (optional)** — build Frequency as an LV2 tuner plugin via [truce.audio](https://truce.audio), while keeping the standalone app.
 
 ![Frequency screenshot](pictures/Frequency-Screenshot.png)
 

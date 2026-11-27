@@ -160,3 +160,24 @@ Settings are saved to `settings.toml` in the same configuration directory.
 ## 7. Accuracy and Latency
 
 YIN/MPM estimate the period of the waveform and refine it with parabolic interpolation. On clean tones the frequency error is typically well under one cent. The theoretical minimum latency is set by the detection window: 2048 samples is about 46 ms at 44.1 kHz, and 4096 samples is about 85 ms. The visual needle smooths individual estimates, so tuning decisions remain easy even with a longer window.
+
+## 7. LV2 Plugin
+
+Frequency can also be used as an LV2 tuner plugin in DAWs/hosts that support LV2 (e.g. Ardour, Carla, REAPER via LV2 support).
+
+### Build and install
+
+```bash
+cargo install cargo-truce
+cargo truce install --lv2
+```
+
+On Linux this installs the bundle to `~/.lv2/frequency-tuner.lv2/`.
+
+### Usage notes
+
+- Insert the **Frequency Tuner** effect on an audio track.
+- Audio is passed through unchanged; the plugin analyzes the incoming signal.
+- The plugin GUI shows detected note, frequency, cents deviation, confidence, and RMS.
+- `A4 Reference` is exposed as a plugin parameter and can be automated/saved by the host.
+- The standalone Frequency app is unchanged and can still be used separately.

@@ -460,7 +460,7 @@ impl TunerApp {
         ui.add_space(10.0);
         egui::Frame::group(ui.style())
             .fill(theme::PANEL_RAISED)
-            .stroke(Stroke::new(1.0, theme::TRACK))
+            .stroke(Stroke::new(1.0f32, theme::TRACK))
             .show(ui, |ui| {
                 egui::Grid::new("audio-status-grid")
                     .num_columns(2)
@@ -682,7 +682,7 @@ impl TunerApp {
                                     theme::PANEL_RAISED
                                 })
                                 .stroke(Stroke::new(
-                                    1.0,
+                                    1.0f32,
                                     if profile.name == active {
                                         theme::GREEN_DIM
                                     } else {

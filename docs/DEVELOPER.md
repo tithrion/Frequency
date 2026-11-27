@@ -7,6 +7,7 @@ This document describes the architecture, DSP pipeline, testing strategy and cro
 ```
 frequency/
 ├── Cargo.toml
+├── truce.toml             # truce.audio plugin metadata (LV2/CLAP/VST3)
 ├── README.md
 ├── LICENSE
 ├── docs/
@@ -16,7 +17,7 @@ frequency/
 │   └── benchmark.rs
 ├── src/
 │   ├── main.rs            # native entry point
-│   ├── lib.rs             # library surface (used by tests)
+│   ├── lib.rs             # library surface (used by tests/plugin)
 │   ├── music.rs           # notes, cents, target matching primitives
 │   ├── audio/
 │   │   ├── mod.rs
@@ -32,16 +33,43 @@ frequency/
 │   │   ├── mod.rs         # platform config paths
 │   │   ├── settings.rs    # settings TOML
 │   │   └── profiles.rs    # built-in/custom profiles TOML
-│   └── gui/
-│       ├── mod.rs
-│       ├── app.rs         # top-level app and panels
-│       ├── meter.rs       # custom cent meter painter
-│       ├── editor.rs      # profile editor window
-│       └── theme.rs       # dark palette and egui style
+│   ├── gui/
+│   │   ├── mod.rs
+│   │   ├── app.rs         # top-level app and panels
+│   │   ├── meter.rs       # custom cent meter painter
+│   │   ├── editor.rs      # profile editor window
+│   │   └── theme.rs       # dark palette and egui style
+│   └── plugin/            # optional truce.audio plugin (feature-gated)
+│       ├── mod.rs         # PluginLogic, editor, truce::plugin! export
+│       ├── params.rs      # Params + meters
+│       └── state.rs       # real-time DSP state for host process()
 └── tests/
     ├── dsp_tests.rs
     └── profile_tests.rs
 ```
+
+## 1.1 LV2 / Truce plugin build
+
+The plugin integration is feature-gated so the standalone app remains the default.
+
+- Metadata: `truce.toml`
+- Plugin code: `src/plugin/{mod,params,state}.rs`
+- Feature flags: `clap`, `vst3`, `lv2` (all optional; default build does not enable them)
+
+Build/install LV2:
+
+```bash
+cargo install cargo-truce
+cargo truce install --lv2
+```
+
+For development, you can also build the library with a format feature:
+
+```bash
+cargo build --release --features lv2
+```
+
+The plugin reuses `crate::dsp::pitch::detect` and `crate::music` helpers. It does not use CPAL capture; it consumes host buffers in `PluginLogic::process()` and publishes meters for the GUI.
 
 ## 2. Concurrency Model
 

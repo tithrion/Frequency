@@ -47,7 +47,7 @@ pub fn cents_meter(ui: &mut Ui, cents: Option<f32>, _target_present: bool) -> Re
         let colour = if major { theme::DIM } else { theme::TRACK };
         painter.line_segment(
             [pos2(x, baseline_y - height), pos2(x, baseline_y + height)],
-            Stroke::new(if major { 1.5 } else { 1.0 }, colour),
+            Stroke::new(if major { 1.5f32 } else { 1.0f32 }, colour),
         );
         if major {
             let label = if cent == 0 {
@@ -72,7 +72,7 @@ pub fn cents_meter(ui: &mut Ui, cents: Option<f32>, _target_present: bool) -> Re
             pos2(centre_x, baseline_y - 42.0),
             pos2(centre_x, baseline_y + 14.0),
         ],
-        Stroke::new(1.0, Color32::from_rgba_unmultiplied(255, 255, 255, 28)),
+        Stroke::new(1.0f32, Color32::from_rgba_unmultiplied(255, 255, 255, 28)),
     );
 
     if let Some(cents) = cents.filter(|value| value.is_finite()) {
@@ -83,7 +83,7 @@ pub fn cents_meter(ui: &mut Ui, cents: Option<f32>, _target_present: bool) -> Re
         // Stem and needle tip.
         painter.line_segment(
             [pos2(x, baseline_y - 46.0), pos2(x, baseline_y - 8.0)],
-            Stroke::new(3.0, colour),
+            Stroke::new(3.0f32, colour),
         );
         painter.circle_filled(pos2(x, baseline_y - 46.0), 7.0, colour);
         painter.add(Shape::convex_polygon(

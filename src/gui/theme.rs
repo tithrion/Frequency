@@ -28,31 +28,31 @@ pub fn apply(ctx: &egui::Context) {
     visuals.override_text_color = Some(TEXT);
     visuals.panel_fill = BG;
     visuals.window_fill = PANEL;
-    visuals.window_stroke = egui::Stroke::new(1.0, TRACK);
+    visuals.window_stroke = egui::Stroke::new(1.0f32, TRACK);
     visuals.extreme_bg_color = Color32::from_rgb(10, 12, 16);
     visuals.faint_bg_color = PANEL_RAISED;
     visuals.selection.bg_fill = Color32::from_rgb(32, 112, 71);
-    visuals.selection.stroke = egui::Stroke::new(1.0, GREEN);
+    visuals.selection.stroke = egui::Stroke::new(1.0f32, GREEN);
 
     visuals.widgets.noninteractive.bg_fill = PANEL;
     visuals.widgets.noninteractive.weak_bg_fill = PANEL;
-    visuals.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0, TRACK);
-    visuals.widgets.noninteractive.fg_stroke = egui::Stroke::new(1.0, DIM);
+    visuals.widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0f32, TRACK);
+    visuals.widgets.noninteractive.fg_stroke = egui::Stroke::new(1.0f32, DIM);
 
     visuals.widgets.inactive.bg_fill = PANEL_RAISED;
     visuals.widgets.inactive.weak_bg_fill = PANEL_RAISED;
-    visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0, TRACK);
-    visuals.widgets.inactive.fg_stroke = egui::Stroke::new(1.0, TEXT);
+    visuals.widgets.inactive.bg_stroke = egui::Stroke::new(1.0f32, TRACK);
+    visuals.widgets.inactive.fg_stroke = egui::Stroke::new(1.0f32, TEXT);
 
     visuals.widgets.hovered.bg_fill = Color32::from_rgb(40, 49, 61);
     visuals.widgets.hovered.weak_bg_fill = Color32::from_rgb(40, 49, 61);
-    visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.0, GREEN_DIM);
-    visuals.widgets.hovered.fg_stroke = egui::Stroke::new(1.0, GREEN);
+    visuals.widgets.hovered.bg_stroke = egui::Stroke::new(1.0f32, GREEN_DIM);
+    visuals.widgets.hovered.fg_stroke = egui::Stroke::new(1.0f32, GREEN);
 
     visuals.widgets.active.bg_fill = Color32::from_rgb(31, 88, 60);
     visuals.widgets.active.weak_bg_fill = Color32::from_rgb(31, 88, 60);
-    visuals.widgets.active.bg_stroke = egui::Stroke::new(1.0, GREEN);
-    visuals.widgets.active.fg_stroke = egui::Stroke::new(1.0, TEXT);
+    visuals.widgets.active.bg_stroke = egui::Stroke::new(1.0f32, GREEN);
+    visuals.widgets.active.fg_stroke = egui::Stroke::new(1.0f32, TEXT);
 
     ctx.set_visuals(visuals);
 

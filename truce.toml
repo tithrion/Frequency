@@ -1,0 +1,13 @@
+[vendor]
+name = "Frequency Contributors"
+id = "org.frequency"
+url = "https://github.com/frequency-tuner/frequency"
+au_manufacturer = "FrqC"
+
+[[plugin]]
+name = "Frequency"
+bundle_id = "frequency-tuner"
+crate = "frequency"
+category = "effect"
+fourcc = "FrqT"
+lv2_name = "Frequency Tuner"

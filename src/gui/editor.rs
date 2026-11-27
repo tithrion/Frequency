@@ -201,7 +201,7 @@ impl EditorState {
                             let mut remove = false;
                             egui::Frame::group(ui.style())
                                 .fill(theme::PANEL_RAISED)
-                                .stroke(egui::Stroke::new(1.0, theme::TRACK))
+                                .stroke(egui::Stroke::new(1.0f32, theme::TRACK))
                                 .show(ui, |ui| {
                                     ui.horizontal(|ui| {
                                         ui.label(
